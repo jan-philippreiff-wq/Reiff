@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Albumduell · 50 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17171b;color:#f8f6ee;font:1rem/1.5 "Inter",system-ui,sans-serif}main,header{width:min(920px,92%);margin:auto}header{padding:1.25rem 0;border-bottom:1px solid #525055;display:flex;justify-content:space-between;align-items:center}header b{letter-spacing:.08em}a{color:#dcfc84}h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1;letter-spacing:-.06em;margin:.55em 0 .25em}p{color:#d0ced0}button,select{font:inherit;color:inherit;background:#302f34;border:1px solid #68676b;border-radius:8px;padding:.65rem 1rem;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d5f86b;outline-offset:3px}button:hover{border-color:#d5f86b}.primary{background:#d5f86b;color:#181a10;border-color:transparent;font-weight:700}.shelf{display:grid;grid-template-columns:repeat(4,1fr);margin:2rem 0;gap:6px}.cover{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:repeating-radial-gradient(circle,#34323c 0 3px,#26242d 4px 6px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.65rem,3vw,2rem);margin:1rem 0}.card{padding:0;overflow:hidden;text-align:left;background:#232227;display:flex;flex-direction:column;min-width:0}.card strong,.card small{display:block;margin:0 .8rem;overflow-wrap:anywhere}.card strong{font-size:clamp(1.05rem,3vw,1.7rem);margin-top:.7rem}.card small{font-size:1rem;color:#c5c3c5;margin-bottom:.9rem}.card span{align-self:stretch;text-align:center;margin:auto .8rem .8rem;padding:.45rem;background:#d5f86b;color:#191a14;border-radius:4px;font-weight:650}progress{width:100%;accent-color:#ccea85}section{margin-bottom:3rem}.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}.ranking{list-style:none;padding:0}.ranking li{display:grid;grid-template-columns:2.5rem 1fr auto;gap:.55rem;border-top:1px solid #49484d;padding:.8rem 0;align-items:center}.ranking small{display:block;color:#c5c3c5}.score{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<header><b>ALBUMDUELL</b><a href="https://open.spotify.com/playlist/1Rd8fWw0Txsjkhrd45inLb" target="_blank" rel="noopener">50 2026 auf Spotify</a></header><main><section id="screen"></section><p id="notice" role="status"></p></main><script>
+const albums = `Johnny Flynn|Beam Cottage|ee8d2d02028f102881506763
+Party Dozen|21 Bum Salute|34671880be8a3e299d95d2f4
+Chastity Belt|All My Friends|08046179412e6e836de6e3de
+Los Bitchos|Los Bitchos & Friends Vol 1|28cbc4f36ceed27dfbf90dac
+Caroline Rose|Gentling the Horse at the Walt Whitman Mall|92dac5b7002b6da9ba53159c
+Courtney Barnett|Creature of Habit|97f5c55e414c80933cf4594c
+Donny Benét|Il Basso|149dbb3f1bcccc0f253a39f5
+Alewya|Zero|1ee28f525d2cbe7813e242d2
+Parlor Greens|Emeralds|bb5f82236247a1264cf18132
+Baby Rose|YEARNALISM|1d1bd14e251142f2f9b06171
+Ed O'Brien|Blue Morpho|3c408a82f600f91aec07a3c9
+MEMORIALS|All Clouds Bring Not Rain|d99ceb951d9b936834aed848
+Willow Avalon|Pink Pocket Pistol|8c8d42d9218e056c03aa356e
+Spacemoth|Inward Eye|caaa6dd8839deca760d28f43
+Puma Blue|Croak Dream|54e0d836cea0dc91df9448a1
+Kevin Morby|Little Wide Open|470e488aa6f4be979eefc329
+Genesis Owusu|REDSTAR WU & THE WORLDWIDE SCOURGE|70202a53753de37a79b85d4a
+SARIN|SEARCHING HELL|09d37ead8a054a38667f300d
+Man/Woman/Chainsaw|Cannonball|e48828f86517135389d53ffb
+PVA|No More Like This|ef8b60c9d60902cc5711b32f
+GENA|The Pleasure Is Yours|179298893d95ccb23535b27b
+Twisted Teens|Florida Water Blues|9dbda16a455f45e9b9ba6321
+Schwefelgelb|Hologramm|07d99e99e163539d9ba96908
+Adult DVD|Adult DVD|179d677c959cd427905006b8
+Thundercat|Distracted|5d6505356d39c9ec421d489b
+The Dharma Chain|Some Kind Of Pure State|4e8b36ae8c0cf2526cd04f71
+Radie Peat|No Human Tongue Can Tell|4dc8635183ee4689d3b431d4
+Gurriers|Nobody's Coming To Save You|eb290fc0ce4c3f3410bdfc72
+Frankie Rose|Hila|1b950cd687374b4dd7850786
+Cameron Winter|Live at Carnegie Hall|9f7045289e0dc19f1d45aa5d
+Thee Marloes|Di Hotel Malibu|139d503213298a99fe02fe0f
+My New Band Believe|My New Band Believe|b2de727fc0b3d644cd8b7e57
+Black Market Karma|The Grease Ladder|5beecaa847c086598d2da6bc
+Marlon Magnée|Dark Star|2198cb27381a7050dfefca96
+Tara Clerkin Trio|Somewhere Good|eca1b78d8aa6be72c94ba0a8
+Sunday Mourners|A-Rhythm Absolute|667333f3eabedf725b19985b
+Death Valley Girls|Welcome to Earth|d5657edda8c045744c3fc446
+Artemas|getting up to no good|ff631f3f3674b987636888ca
+Ora Cogan|Hard Hearted Woman|0287a613292f5b1dd49ee333
+Mandy, Indiana|URGH|515f91e90266ff3cdc78e7c8
+Varža|TRIUKŠMO FAZĖ|4e713cb82614c3c6906bd5cf
+La Sécurité|Bingo!|d1f1e3de590a9737b1f2e8cd
+Skeleten|Facility Extras|149696770d112d4007460236
+Curió Curió|Curió Curió|34f714af73ad2704ec025337
+My Wife's An Angel|Keep Honking I'm About To Fucking Kill Myself|1f24a69db3fa4ca8676e480b
+Pet Shop Boys|A man from the future|50c5305a310a7383e3e168dc
+DEADLETTER|Existence is Bliss|a7348e2617f0de56e25437a4
+Gilla Band|Pugnello|9816a8a78822e098f7f4458e
+ACTORS|Our Love Will Live Forever|884d8f2329949236d8607453
+Friko|Something Worth Waiting For|9171a712617b6f16dd897746
+Cowboy Hunters|EPeepee|3e1ab88db655f964f71f41f1
+Lime Garden|Maybe Not Tonight|382dbbd508faccc79abac094
+Sightseeing Crew|Muffled Ears, the World Sounds Bad Quality|b14e7619908731c3d0999a97
+R. Missing|Turning Off Lights Is My Destiny|1c3ebd1438e5bc5a55120ee4
+The Femcels|I Have To Get Hotter|97ed1d722583dc82820122b5
+Angine de Poitrine|Vol.II|4821b77fd92093513d7634b5
+mary in the junkyard|Role Model Hermit|7642addd573054269cb9a577
+Fontaines D.C.|Dopamine Chamber|fbecc7ddcbffd09181ce01ba
+The Womack Sisters|The Womack Sisters|359d25b180ae95c95cde86b8
+Boards of Canada|Inferno|c0588d9dcd8bd9e7a7845844
+Hannah Lew|Hannah Lew|9bf345fe8e0947765571e8fa
+Pond|Terrestrials|2fe59363f651731c420fddbc
+Sex Mask|Sex Mask|ca807011507ff0d80e8dc357
+Dina Summer|Children Of The Night|bd24de0a1163ec8dcf257ec5
+Ratboys|Singin’ to an Empty Chair|36759abf53baa9daf1e49c7e
+The Nude Party|Look Who's Back|7be0a839cb390ae4ee0d817d
+Boy Golden|Best of Our Possible Lives|1eec2290ff01ebae1d63b4e0
+Protomartyr|Hotel Usona|ea6e230375039568a2c13000
+Chanel Beads|Your Day Will Come|6692913a50453073957e1bfa
+Moyses Dos Santos|Maria|46703ee0345f04b5c439d630
+Fcukers|Ö|86b7c80f34422c3c287f698e
+AySay|Mal|bb27fdd30cbab6f38c488dac
+Plash|i live alone|a5f7bd62b651abd58a060b17
+Kim Gordon|PLAY ME|f438a9db06b3c200e730feb6
+Pigeon|OUTTANATIONAL|4e1e9489e5111b0106e3d4d8
+Boy Harsher|GET MEAN|a30ac42529d47e0abeebfc94
+MorMor|Ecstasy|204f8e9544556e56bb8dfecb
+Star Moles|Highway to Hell|7f7c12b29541d4d1128f8590
+Chalk|Crystalpunk|0835b89734a72bfb718ce22e
+Coup Dur|The English Want Coup Dur|226475b913572cd73aec82a8
+Jungle|Sunshine|775f28b18db542ae81fafee3
+Yin Yin|Yatta!|9de2f98369ae09423aafbd06
+She Past Away|Mizantrop|497baa9e3ad109f1bef8cd3d
+Sababa 5|Ça va Ça va|94060bef7f9724c37b31498c
+Discovery Zone|Dreaming For Miles|c47e1fab3aa4fb52a6a89511
+Howling Bells|Strange Life|ce0c89a5710214ca82284a3b
+Aldous Harding|Train on the Island|73870381d130b608e2deb080
+De Ambassade|Manrira|b56090eb8cb8ecab8685e2d7
+L.A. Sagne|Good Company|08d839b76f0c82d4fc8a929d
+Kurt Vile|Philadelphia's been good to me|6fc26b002a2cf7d25f90cd72
+Graham Coxon|Castle Park|f7b4d1a8169c4bd063e005db
+Zoh Amba|Eyes Full|0ffc837d884b1bb360254aff
+Bleachers|everyone for ten minutes|18cdf1e2b9a0ab04b987699b
+Cardinals|Masquerade|54f8c6f652bb1fc6726f535a
+Steve Lacy|Oh yeah?|4ea9ba86cd9506a004bab042
+Antony Szmierek|Decoding Birdsong|329a279b0d4b88be53150fdc
+Jonathan Bree|Don’t Call It Love|61ee760a5770de40198892c6
+Mira Mann|Coversongs|8eee2b7ac40f744e0e7e07fd
+Black Marble|Life in Small Spaces|c86efc8dcb2d511254b6ff96
+Slow Pulp|Melodie|5d1274a8274ff426c48e95e6
+Ezra Collective|Here Because of Hope|6d02e8be17bfe4eb4afb2141
+Greg Freeman|All Set The Bone|a900283332c7e44e8959ece3
+Dummy|do you love the color of the sky?|097c9936af7f5765dd1665c6
+Gently Tender|This Was Once Fields|3d5e404708bfabda400ee9e1
+Cosey Mueller|Embodiment of Denial|fee8834bd627f7f2b9b55f52
+Natalie Bergman|I Killed A North American Songbird|1bc4d0186cfc186d8fdbabf6
+Kontravoid|Sound of the Void|ebc980c2f4b17a1cc4e84b77
+Westside Cowboy|So Much Country ‘Till We Get There|7fdd99b00ce72b8e4b4135f0
+Baby Dave|Billy|ff73b6ce758cbf008e418f30
+@|Autosmile|93c812017763535bb202b703
+Fine|Jazz dreams|b9726801e71a6899eb01bfac
+Michael Kiwanuka|FUDGE|477e1c8155bcd3394113fc05
+If These Trees Could Talk|The Hidden Hand|1a5dcf683cc3cf64c2394e7c
+L'Rain|fata morgana|9ea5a26ce4370090fc6698f4
+American Football|American Football (LP4)|59654022fe74df87ff7cf866
+Frog|Frog For Sale|f3c33fed0a21d3c24b5abeaa
+feeble little horse|bitknot|b89878a9b4cf4b7b71625711
+PISS|you made me / skin on linen|64dd93c7a3c89fa6dac3f7f6
+UNIIQU3|Mass Appeal|259cd6fb1af45379b4d60d22
+Owelu Dreamhouse|Owelu Dreamhouse|e5c33955121f8f689a541d64
+Beaks|ALDIE|7493b97c86f082a2c800a2e4
+The Olivia Tremor Control|The Same Place|9d90986196d15b366f05a844
+Ian Noe|Canyon Falls Trailer Band|2e05f062ad8763460d1b1773
+Ella Thompson|Triumph & Sadness|ebdb54ff2480502b647fe8a1
+Keshavara|Moondram Sevi|eeeab7160e8829ceb54af930
+Hesse Kassel|Morir Saltando|52596a34b1f7d17b7decf9d4
+Holidays in United States|How to Count to Five|fb2483ce77c0edaab8aec9eb
+Nirosta Steel|MY SKYSCRAPER|ee4d016041b30616091da153`.split('\n').map(line => line.split('|'));
+const screen = document.querySelector('#screen');
+const key = 'albumduell-50-2026-v1';
+let game;
+try { game = JSON.parse(localStorage.getItem(key)); } catch {}
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(game)); }
+  catch { document.querySelector('#notice').textContent = 'Dieser Browser kann deinen Spielstand gerade nicht speichern.'; }
+}
+function shuffle(values) {
+  for (let i = values.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [values[i], values[j]] = [values[j], values[i]];
+  }
+  return values;
+}
+function makePairs(full) {
+  const ring = shuffle(albums.map((_, i) => i));
+  const rounds = full ? ring.length - 1 : 4;
+  const pairs = [];
+  for (let r = 0; r < rounds; r++) {
+    for (let i = 0; i < ring.length / 2; i++) {
+      pairs.push(shuffle([ring[i], ring[ring.length - 1 - i]]));
+    }
+    ring.splice(1, 0, ring.pop());
+  }
+  return pairs;
+}
+function cover(i) {
+  return '<img class="cover" alt="" src="https://i.scdn.co/image/ab67616d0000b273' + albums[i][2] + '">';
+}
+function home() {
+  screen.innerHTML = '<h1>Dein Album des Jahres.</h1><p>128 Alben aus „50 2026“ treten gegeneinander an. Welches hörst du lieber?</p><div class="shelf">' +
+    [0,5,14,61].map(cover).join('') + '</div><div class="actions"><label for="mode">Spielmodus</label><select id="mode"><option value="short">Kurzrunde · 256 Duelle</option><option value="all">Alle gegen alle · 8.128 Duelle</option></select><button class="primary" id="start">Duelle starten</button></div><p>In der Kurzrunde hat jedes Album vier Gegner. Dein Spielstand bleibt in diesem Browser gespeichert.</p>';
+  document.querySelector('#start').onclick = () => {
+    game = {pairs:makePairs(document.querySelector('#mode').value === 'all'), votes:[]};
+    save(); duel();
+  };
+}
+function duel() {
+  const n = game.votes.length;
+  if (n === game.pairs.length) return ranking();
+  const pair = game.pairs[n];
+  screen.innerHTML = '<h1>Welches Album gewinnt?</h1><p>Duell ' + (n+1).toLocaleString('de-DE') + ' von ' + game.pairs.length.toLocaleString('de-DE') + '</p><progress aria-label="Abgeschlossene Duelle" value="'+n+'" max="'+game.pairs.length+'"></progress><div class="pair"></div><div class="actions"><button id="undo">Letzte Wahl zurücknehmen</button><button id="rank">Zwischenstand</button></div>';
+  for (const i of pair) {
+    const button = document.createElement('button');
+    button.className = 'card';
+    button.innerHTML = cover(i) + '<strong></strong><small></small><span>Album wählen</span>';
+    button.querySelector('strong').textContent = albums[i][1];
+    button.querySelector('small').textContent = albums[i][0];
+    button.onclick = () => {game.votes.push(i); save(); duel();};
+    screen.querySelector('.pair').append(button);
+  }
+  document.querySelector('#undo').disabled = n === 0;
+  document.querySelector('#undo').onclick = () => { game.votes.pop(); save(); duel(); };
+  document.querySelector('#rank').onclick = ranking;
+}
+function ranking() {
+  const done = game.votes.length === game.pairs.length;
+  const stats = albums.map(([artist,title]) => ({artist,title,wins:0,played:0}));
+  game.votes.forEach((winner,i) => {
+    stats[winner].wins++;
+    game.pairs[i].forEach(id => stats[id].played++);
+  });
+  for (const row of stats) row.rate = row.played ? row.wins/row.played : -1;
+  stats.sort((a,b) => b.rate-a.rate || a.title.localeCompare(b.title,'de'));
+  screen.innerHTML = '<h1>'+(done?'Deine Rangliste.':'Dein Zwischenstand.')+'</h1><p>'+game.votes.length.toLocaleString('de-DE')+' Duelle entschieden. Die Siegquote zeigt, wie oft du ein Album in seinen Duellen gewählt hast. Gleiche Quoten teilen sich einen Platz.</p><button id="back"></button><ol class="ranking"></ol>';
+  const back = screen.querySelector('#back');
+  back.textContent = done ? 'Neue Runde starten' : 'Weiter abstimmen';
+  back.onclick = done ? home : duel;
+  let rank = 0;
+  stats.forEach((r,i) => {
+    if (!i || r.rate !== stats[i-1].rate) rank=i+1;
+    const li = document.createElement('li');
+    li.innerHTML='<b></b><div><strong></strong><small></small></div><div class="score"><b></b><small></small></div>';
+    li.firstChild.textContent = r.played ? rank+'.' : '–';
+    li.querySelector('strong').textContent=r.title;
+    li.querySelector('small').textContent=r.artist;
+    li.querySelector('.score b').textContent=r.played ? r.rate.toLocaleString('de-DE',{style:'percent',maximumFractionDigits:1}) : '–';
+    li.querySelector('.score small').textContent=r.wins+' / '+r.played;
+    screen.querySelector('ol').append(li);
+  });
+  window.scrollTo(0,0);
+}
+if (game?.pairs?.length && Array.isArray(game.votes)) duel(); else home();
+</script></html>
